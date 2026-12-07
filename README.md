@@ -37,6 +37,11 @@ Windows PowerShell에서 스크립트 실행 정책으로 npm이 막히면 위 �
 
 Cloudflare Pages는 등록 경로에 대응하는 `.html` 파일을 제공하고, 나머지 주소에는 생성된 `404.html`을 제공합니다. 서버, Pages Functions, 데이터베이스 없이 배포할 수 있습니다.
 
+### 배포 로그에 `npx wrangler deploy`가 표시될 때
+
+별도의 **Deploy command**에서 `npx wrangler deploy`가 실행된다면 GitHub 저장소가 Workers Builds 프로젝트에 연결된 상태입니다. Wrangler의 자동 설정이 Vite 구성을 변경하면 정적 HTML 생성 단계에서 `.prerender/prerender.js`를 찾지 못할 수 있습니다. 대시보드에서 **Pages** 프로젝트를 만들고 같은 GitHub 저장소를 연결하세요. Pages는 `npm run build`가 생성한 `dist`를 자동으로 배포합니다.
+
 - [Cloudflare Pages Git 연동](https://developers.cloudflare.com/pages/configuration/git-integration/)
 - [Cloudflare Pages 빌드 설정](https://developers.cloudflare.com/pages/configuration/build-configuration/)
 - [Cloudflare Pages 경로 매핑과 404 처리](https://developers.cloudflare.com/pages/configuration/serving-pages/)
+- [Cloudflare Workers Builds의 배포 명령](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
