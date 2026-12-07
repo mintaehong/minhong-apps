@@ -25,14 +25,17 @@ async function writePage(path, file) {
     tag('name', 'description', meta.description),
     tag('name', 'robots', meta.robots),
     tag('property', 'og:type', 'website'),
-    tag('property', 'og:locale', 'ko_KR'),
+    tag('property', 'og:locale', meta.ogLocale),
     tag('property', 'og:title', meta.title),
     tag('property', 'og:description', meta.description),
     tag('property', 'og:url', canonical),
     tag('property', 'og:image', image),
     canonical && `<link rel="canonical" href="${escape(canonical)}">`,
+    ...Object.entries(meta.alternates ?? {}).map(([locale, alternate]) => origin &&
+      `<link rel="alternate" hreflang="${locale}" href="${escape(new URL(alternate, origin).href)}">`),
   ].filter(Boolean).join('\n    ')
-  await writeFile(file, template.replace('<!--page-meta-->', () => head)
+  await writeFile(file, template.replace('<html lang="ko">', `<html lang="${meta.locale}">`)
+    .replace('<!--page-meta-->', () => head)
     .replace('<!--page-content-->', () => render(path)))
 }
 
@@ -43,6 +46,8 @@ for (const path of publicPaths.filter(path => path !== '/')) {
   await writePage(path, file)
 }
 await writePage('/404', 'dist/404.html')
+await mkdir('dist/en', { recursive: true })
+await writePage('/en/404', 'dist/en/404.html')
 
 const locations = origin ? publicPaths.map(path => `  <url><loc>${escape(new URL(path, origin).href)}</loc></url>`) : []
 await writeFile('dist/sitemap.xml', [

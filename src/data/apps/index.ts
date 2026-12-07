@@ -1,9 +1,12 @@
-import type { AppConfig } from '../../types/app'
+import type { Locale } from '../../locale'
+import type { AppConfig, AppTranslation } from '../../types/app'
 
 const configs = import.meta.glob<AppConfig>('./*/config.ts', { eager: true, import: 'default' })
 const policies = import.meta.glob<string>('./*/privacy.md', { eager: true, query: '?raw', import: 'default' })
+const translations = import.meta.glob<AppTranslation>('./*/english.ts', { eager: true, import: 'default' })
+const englishPolicies = import.meta.glob<string>('./*/privacy.en.md', { eager: true, query: '?raw', import: 'default' })
 
-export const apps = Object.entries(configs).map(([path, config]) => {
+const apps = Object.entries(configs).map(([path, config]) => {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(config.id) || path !== `./${config.id}/config.ts`) {
     throw new Error(`앱 ID와 폴더 이름을 확인하세요: ${path}`)
   }
@@ -12,4 +15,14 @@ export const apps = Object.entries(configs).map(([path, config]) => {
   return { ...config, privacy }
 })
 
+const englishApps = apps.flatMap(app => {
+  const translation = translations[`./${app.id}/english.ts`]
+  const privacy = englishPolicies[`./${app.id}/privacy.en.md`]
+  if (!translation && !privacy) return []
+  if (!translation || !privacy?.trim()) throw new Error(`Incomplete English content for ${app.id}`)
+  return [{ ...app, ...translation, name: app.englishName, englishName: app.name, privacy }]
+})
+
+export type AppEntry = (typeof apps)[number]
+export const getApps = (locale: Locale) => locale === 'en' ? englishApps : apps
 export const appPath = (id: string) => `/apps/${id}`

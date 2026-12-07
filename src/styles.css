@@ -30,7 +30,7 @@ p, h1, h2, h3 { overflow-wrap: anywhere; }
 .header-row, .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .header-row { min-height: 73px; }
 .brand { display: inline-flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 750; white-space: nowrap; }
-.nav { display: flex; gap: clamp(14px, 4vw, 34px); font-size: 14px; font-weight: 650; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px clamp(14px, 4vw, 34px); font-size: 14px; font-weight: 650; }
 .nav a, .text-link { display: inline-flex; align-items: center; gap: 5px; }
 .nav a:hover, .text-link:hover, .back:hover { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -112,8 +112,12 @@ details p { margin-bottom: 12px; }
   .header-row { min-height: 64px; gap: 12px; }
   .brand { font-size: 13px; gap: 6px; }
   .brand img { width: 28px; height: 28px; }
-  .nav { font-size: 12px; }
+  .nav { font-size: 12px; column-gap: 12px; }
   .hero-copy p { margin-block: 17px 20px; }
   .collection { padding-block: 32px 45px; }
   .footer-row { flex-wrap: wrap; }
+}
+
+@media (max-width: 400px) {
+  .header-row { flex-wrap: wrap; justify-content: flex-start; gap: 6px 16px; padding-block: 10px; }
 }

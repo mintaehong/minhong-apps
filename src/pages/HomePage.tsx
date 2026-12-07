@@ -1,19 +1,22 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { AppArtwork, AppCard } from '../components/AppCard'
-import { apps, appPath } from '../data/apps'
-import { studio } from '../data/studio'
+import { getApps, appPath } from '../data/apps'
+import { studioCopy } from '../data/studio'
+import { useLocale } from '../locale'
 
 export function HomePage() {
+  const { locale, copy, path } = useLocale()
+  const apps = getApps(locale)
   const featured = apps[0]
   return <main id="content">
     <section className="wrap home-hero">
       <div className="hero-copy">
-        <h1>일상을 가볍게,<br /><em>작은 앱 하나로.</em></h1>
-        <p>{studio.description}<br />생활에 자연스럽게 스며드는 도구를 소개합니다.</p>
-        <a href="#apps" className="button primary">앱 살펴보기 <ArrowDown size={17} /></a>
+        <h1>{copy.heroFirst}<br /><em>{copy.heroSecond}</em></h1>
+        <p>{studioCopy(locale).description}<br />{copy.heroDetail}</p>
+        <a href="#apps" className="button primary">{copy.browse} <ArrowDown size={17} /></a>
       </div>
-      {featured && <Link className="featured" to={appPath(featured.id)} style={{ '--app-color': featured.color } as React.CSSProperties}>
+      {featured && <Link className="featured" to={path(appPath(featured.id))} style={{ '--app-color': featured.color } as React.CSSProperties}>
         <AppArtwork app={featured} />
         <span className="featured-caption">{featured.name}</span>
         <span className="featured-arrow"><ArrowUpRight size={19} /></span>
@@ -21,7 +24,7 @@ export function HomePage() {
     </section>
     <section className="collection" id="apps">
       <div className="wrap">
-        <h2>만든 앱</h2>
+        <h2>{copy.collection}</h2>
         <div className="app-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {apps.map(app => <AppCard key={app.id} app={app} />)}
         </div>

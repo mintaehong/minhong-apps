@@ -2,6 +2,7 @@ import { ArrowUpRight, Box, Folder, Search } from 'lucide-react'
 import { Link } from 'react-router'
 import type { AppConfig } from '../types/app'
 import { appPath } from '../data/apps'
+import { useLocale } from '../locale'
 
 export function AppArtwork({ app }: { app: AppConfig }) {
   return <div className="artwork" aria-hidden="true">
@@ -14,11 +15,12 @@ export function AppArtwork({ app }: { app: AppConfig }) {
 }
 
 export function AppCard({ app }: { app: AppConfig }) {
-  return <Link className="app-card" to={appPath(app.id)} style={{ '--app-color': app.color } as React.CSSProperties}>
+  const { copy, path } = useLocale()
+  return <Link className="app-card" to={path(appPath(app.id))} style={{ '--app-color': app.color } as React.CSSProperties}>
     <AppArtwork app={app} />
     <div className="card-body">
       <div>
-        <span className="status"><span />{app.status === 'released' ? '출시됨' : '개발 중'}</span>
+        <span className="status"><span />{app.status === 'released' ? copy.released : copy.inDevelopment}</span>
         <h3>{app.name}</h3>
         <p>{app.shortDescription}</p>
       </div>

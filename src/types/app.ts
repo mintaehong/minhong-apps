@@ -15,3 +15,5 @@ export interface AppConfig {
   instructions: string[]
   faq: { question: string; answer: string }[]
 }
+
+export type AppTranslation = Pick<AppConfig, 'shortDescription' | 'description' | 'features' | 'instructions' | 'faq' | 'screenshots'>

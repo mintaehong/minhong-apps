@@ -1,10 +1,12 @@
 import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router'
+import { useLocale } from '../locale'
 
 export function NotFoundPage() {
+  const { copy, path } = useLocale()
   return <main id="content" className="wrap not-found">
-    <h1>페이지를 찾을 수 없어요.</h1>
-    <p>주소를 확인하거나 홈에서 등록된 앱을 찾아보세요.</p>
-    <Link className="button primary" to="/"><ArrowLeft size={17} /> 홈으로 돌아가기</Link>
+    <h1>{copy.notFound}</h1>
+    <p>{copy.notFoundDescription}</p>
+    <Link className="button primary" to={path('/')}><ArrowLeft size={17} /> {copy.backHome}</Link>
   </main>
 }

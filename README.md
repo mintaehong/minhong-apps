@@ -27,6 +27,7 @@ Windows PowerShell에서 스크립트 실행 정책으로 npm이 막히면 위 �
 1. `src/data/apps/<앱-ID>/` 폴더를 만들고 기존 앱의 `config.ts`, `faq.ts`, `privacy.md`를 복사해 수정합니다. 폴더 이름과 `id`를 같게 입력합니다. 사용할 수 있는 문자는 소문자 영문, 숫자, 하이픈입니다.
 2. `public/images/apps/<앱-ID>/`에 이미지 파일을 넣고 설정의 `icon`과 `screenshots` 경로를 `/images/…` 형식으로 지정합니다. 스크린샷마다 화면의 내용을 설명하는 `alt`를 입력합니다.
 3. 빌드하면 메인 카드와 `/apps/<앱-ID>`, `/support`, `/privacy` 하위 경로가 생성됩니다. 앱 데이터를 등록하는 별도의 목록 수정은 필요하지 않습니다.
+4. 영문 페이지를 공개하려면 같은 앱 폴더에 `english.ts`와 `privacy.en.md`를 추가합니다. `english.ts`의 `screenshots`에 영문 이미지 경로와 대체 텍스트를 표시 순서대로 지정합니다. 두 파일을 추가한 앱은 `/en`의 앱 목록과 대응하는 영문 주소에 표시됩니다.
 
 ## Cloudflare Pages 배포
 
