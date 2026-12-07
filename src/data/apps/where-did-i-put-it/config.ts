@@ -13,7 +13,13 @@ export default {
     '보관 장소 생성 및 관리', '계층형 보관 장소 구성', '물건 사진 및 이름 등록',
     '물건 검색', '보관 위치 확인', '사진 중심의 직관적인 화면',
   ],
-  screenshots: [],
+  screenshots: [
+    { src: '/images/apps/where-did-i-put-it/screenshots/홈_화면.png', alt: '어디 뒀지? 앱 홈 화면' },
+    { src: '/images/apps/where-did-i-put-it/screenshots/보관함.png', alt: '보관 장소를 모아 보는 보관함 화면' },
+    { src: '/images/apps/where-did-i-put-it/screenshots/보관_물품.png', alt: '보관 장소에 등록된 물건 목록 화면' },
+    { src: '/images/apps/where-did-i-put-it/screenshots/공간_추가.png', alt: '새 보관 공간을 추가하는 화면' },
+    { src: '/images/apps/where-did-i-put-it/screenshots/물건_추가.png', alt: '새 물건을 등록하는 화면' },
+  ],
   status: 'in-development',
   instructions: [
     '보관함에서 집이나 회사처럼 물건을 보관하는 장소를 만들어요.',
