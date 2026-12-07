@@ -37,11 +37,25 @@ Windows PowerShell에서 스크립트 실행 정책으로 npm이 막히면 위 �
 
 Cloudflare Pages는 등록 경로에 대응하는 `.html` 파일을 제공하고, 나머지 주소에는 생성된 `404.html`을 제공합니다. 서버, Pages Functions, 데이터베이스 없이 배포할 수 있습니다.
 
-### 배포 로그에 `npx wrangler deploy`가 표시될 때
+## Cloudflare Workers Static Assets 배포
 
-별도의 **Deploy command**에서 `npx wrangler deploy`가 실행된다면 GitHub 저장소가 Workers Builds 프로젝트에 연결된 상태입니다. Wrangler의 자동 설정이 Vite 구성을 변경하면 정적 HTML 생성 단계에서 `.prerender/prerender.js`를 찾지 못할 수 있습니다. 대시보드에서 **Pages** 프로젝트를 만들고 같은 GitHub 저장소를 연결하세요. Pages는 `npm run build`가 생성한 `dist`를 자동으로 배포합니다.
+Workers Builds에 GitHub 저장소를 연결했다면 Worker 이름은 `minhong-apps`, 루트 디렉터리는 저장소 루트, 빌드 명령은 `npm run build`, 배포 명령은 `npx wrangler deploy`로 설정합니다. 빌드 환경 변수 `SITE_URL`에는 대시보드에서 확인한 실제 공개 HTTPS 주소를 지정합니다.
+
+루트의 `wrangler.jsonc`가 `dist`를 정적 자산으로 지정합니다. Wrangler는 이 설정을 읽어 기존 빌드 결과를 배포합니다. 확장자 없는 페이지 URL은 빌드된 HTML에 연결되고, 미등록 URL은 `404.html`과 HTTP 404를 반환합니다.
+
+로컬에서 빌드 결과와 배포 설정을 검증합니다.
+
+```sh
+npm run build
+npx wrangler deploy --dry-run
+npx wrangler dev
+```
+
+- [Cloudflare Workers Static Assets 라우팅](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/)
+- [Cloudflare Workers Builds 설정](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+
+### Cloudflare Pages 참고 문서
 
 - [Cloudflare Pages Git 연동](https://developers.cloudflare.com/pages/configuration/git-integration/)
 - [Cloudflare Pages 빌드 설정](https://developers.cloudflare.com/pages/configuration/build-configuration/)
 - [Cloudflare Pages 경로 매핑과 404 처리](https://developers.cloudflare.com/pages/configuration/serving-pages/)
-- [Cloudflare Workers Builds의 배포 명령](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
