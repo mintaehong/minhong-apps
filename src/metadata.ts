@@ -7,6 +7,7 @@ interface Page {
   title: string
   description: string
   image?: string
+  keywords?: string
 }
 
 const pages = locales.flatMap(locale => {
@@ -18,7 +19,7 @@ const pages = locales.flatMap(locale => {
     const path = localizedPath(locale, appPath(app.id))
     const title = (section?: string) => [app.name, section].filter(Boolean).join(' ') + ' | ' + studio.name
     return [
-      { path, title: title(), description: app.shortDescription, image: app.icon },
+      { path, title: title(), description: app.shortDescription, ...app.seo, image: app.banner ?? app.icon },
       { path: path + '/support', title: title(copy.support), description: copy.supportDescription(app.name), image: app.icon },
       { path: path + '/privacy', title: title(copy.privacy), description: copy.privacyDescription(app.name), image: app.icon },
     ]

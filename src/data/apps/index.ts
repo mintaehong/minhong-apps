@@ -1,5 +1,6 @@
 import type { Locale } from '../../locale'
 import type { AppConfig, AppTranslation } from '../../types/app'
+import { studio } from '../studio'
 
 const configs = import.meta.glob<AppConfig>('./*/config.ts', { eager: true, import: 'default' })
 const policies = import.meta.glob<string>('./*/privacy.md', { eager: true, query: '?raw', import: 'default' })
@@ -13,7 +14,7 @@ const apps = Object.entries(configs).map(([path, config]) => {
   const privacy = policies[`./${config.id}/privacy.md`]
   if (!privacy?.trim()) throw new Error(`개인정보 처리방침이 누락되었습니다: ${config.id}`)
   return { ...config, privacy }
-})
+}).sort((a, b) => Number(b.id === studio.featuredAppId) - Number(a.id === studio.featuredAppId))
 
 const englishApps = apps.flatMap(app => {
   const translation = translations[`./${app.id}/english.ts`]

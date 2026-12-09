@@ -5,6 +5,7 @@ export const studio = {
   englishDescription: 'I build apps that make everyday tasks a little easier.',
   email: 'als22725@gmail.com',
   logo: '/favicon.svg',
+  featuredAppId: 'where-did-i-put-it',
 }
 
 export const studioCopy = (locale: 'ko' | 'en') => locale === 'en'

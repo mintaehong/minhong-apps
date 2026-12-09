@@ -23,6 +23,7 @@ async function writePage(path, file) {
     `<title>${escape(meta.title)}</title>`,
     tag('name', 'site-origin', origin),
     tag('name', 'description', meta.description),
+    tag('name', 'keywords', meta.keywords),
     tag('name', 'robots', meta.robots),
     tag('property', 'og:type', 'website'),
     tag('property', 'og:locale', meta.ogLocale),

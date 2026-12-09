@@ -3,6 +3,13 @@ export interface AppConfig {
   name: string
   englishName: string
   icon: string
+  banner?: string
+  category?: string
+  slogan?: string
+  developmentStory?: string[]
+  featureDetails?: string[]
+  seo?: { title: string; description: string; keywords: string }
+  support?: { introduction: string; topics: string[]; reporting?: string; closing?: string }
   color: string
   shortDescription: string
   description: string
@@ -11,9 +18,9 @@ export interface AppConfig {
   appStoreUrl?: string
   googlePlayUrl?: string
   email?: string
-  status: 'in-development' | 'released'
+  status: 'in-development' | 'coming-soon' | 'released'
   instructions: string[]
   faq: { question: string; answer: string }[]
 }
 
-export type AppTranslation = Pick<AppConfig, 'shortDescription' | 'description' | 'features' | 'instructions' | 'faq' | 'screenshots'>
+export type AppTranslation = Pick<AppConfig, 'shortDescription' | 'description' | 'features' | 'instructions' | 'faq' | 'screenshots' | 'banner' | 'category' | 'seo' | 'support' | 'slogan' | 'developmentStory' | 'featureDetails'>

@@ -18,6 +18,7 @@ function RouteEffects() {
     const origin = siteOrigin || window.location.origin
     for (const [attribute, name, value] of [
       ['name', 'description', meta.description],
+      ['name', 'keywords', meta.keywords],
       ['name', 'robots', meta.robots],
       ['property', 'og:title', meta.title],
       ['property', 'og:description', meta.description],

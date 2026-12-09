@@ -5,6 +5,10 @@ import { appPath } from '../data/apps'
 import { useLocale } from '../locale'
 
 export function AppArtwork({ app }: { app: AppConfig }) {
+  if (app.banner) return <div className="artwork" aria-hidden="true">
+    <img className="artwork-banner" src={app.banner} alt="" />
+  </div>
+
   return <div className="artwork" aria-hidden="true">
     <span className="orbit orbit-one" /><span className="orbit orbit-two" /><span className="orbit orbit-three" />
     <span className="art-chip art-folder"><Folder size={25} /></span>
@@ -20,7 +24,7 @@ export function AppCard({ app }: { app: AppConfig }) {
     <AppArtwork app={app} />
     <div className="card-body">
       <div>
-        <span className="status"><span />{app.status === 'released' ? copy.released : copy.inDevelopment}</span>
+        <span className="status"><span />{app.status === 'coming-soon' ? copy.comingSoon : app.status === 'released' ? copy.released : copy.inDevelopment}</span>
         <h3>{app.name}</h3>
         <p>{app.shortDescription}</p>
       </div>
