@@ -7,6 +7,7 @@ export default {
   name: '민이게임천국',
   englishName: "MIN's GAME LAND",
   icon: images + 'icon.png',
+  group: 'games',
   banner: images + 'banner.png',
   color: '#FFBA32',
   category: "캐주얼 게임 · 미니게임",

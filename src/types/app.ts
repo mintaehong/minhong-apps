@@ -5,6 +5,7 @@ export interface AppConfig {
   icon: string
   banner?: string
   category?: string
+  group?: 'lifestyle' | 'games'
   slogan?: string
   developmentStory?: string[]
   featureDetails?: string[]

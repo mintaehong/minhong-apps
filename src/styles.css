@@ -34,15 +34,15 @@ p, h1, h2, h3 { overflow-wrap: anywhere; }
 .nav a, .text-link { display: inline-flex; align-items: center; gap: 5px; }
 .nav a:hover, .text-link:hover, .back:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-.home-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 54px; padding-block: 72px; }
-.hero-copy h1 { font-size: clamp(2.65rem, 5.5vw, 4.4rem); line-height: 1.15; font-weight: 820; letter-spacing: -.085em; }
+.home-hero { padding-block: 72px; }
+.hero-copy { max-width: 720px; }
+.hero-copy h1 { font-size: clamp(2.65rem, 5.5vw, 4.4rem); line-height: 1.15; font-weight: 820; letter-spacing: -.07em; word-break: keep-all; }
 .hero-copy em { font-style: normal; }
-.hero-copy p { margin-block: 25px 29px; font-size: clamp(.95rem, 1.6vw, 1.09rem); line-height: 1.9; word-break: keep-all; }
+.hero-copy p { margin-top: 25px; font-size: clamp(.95rem, 1.6vw, 1.09rem); line-height: 1.9; word-break: keep-all; }
 .button { width: fit-content; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 47px; padding: 10px 17px; font-size: 14px; font-weight: 720; border-radius: 10px; }
 .primary { color: var(--paper); background: var(--app-color, var(--navy)); }
 .primary:hover { filter: brightness(.9); }
 
-.featured { display: block; position: relative; border-radius: 26px; overflow: hidden; background: var(--navy); }
 .artwork { position: relative; display: grid; place-items: center; aspect-ratio: 1.35; overflow: hidden; isolation: isolate; color: var(--app-color); background: radial-gradient(ellipse at 49% 44%, var(--app-color), color-mix(in srgb, var(--app-color) 44%, var(--navy))); }
 .orbit { width: 49%; aspect-ratio: 1; position: absolute; border: 1px solid color-mix(in srgb, var(--paper) 28%, transparent); border-radius: 50%; }
 .orbit-two { width: 65%; }
@@ -52,21 +52,19 @@ p, h1, h2, h3 { overflow-wrap: anywhere; }
 .art-folder { left: 17%; top: 27%; transform: rotate(-13deg); }
 .art-search { right: 17%; top: 26%; transform: rotate(13deg); }
 .art-box { right: 20%; bottom: 25%; transform: rotate(-8deg); }
-.featured-caption { position: absolute; left: 22px; bottom: 24px; font-size: 14px; font-weight: 780; color: var(--paper); }
-.featured-arrow, .card-arrow { position: absolute; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--paper); color: var(--app-color); border: 1px solid var(--line); }
-.featured-arrow { right: 16px; bottom: 15px; }
-.featured:hover .featured-arrow, .app-card:hover .card-arrow { background: var(--app-color); color: var(--paper); }
+.app-card:hover .card-arrow { background: var(--app-color); color: var(--paper); }
 
 .collection { padding-block: 44px 65px; background: var(--mist); border-block: 1px solid var(--line); }
 .collection h2 { margin-bottom: 23px; font-size: clamp(1.75rem, 4vw, 2.25rem); font-weight: 800; letter-spacing: -.055em; }
+.app-group + .app-group { margin-top: 32px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--navy) 18%, transparent); }
+.app-group h3 { margin-bottom: 12px; font-size: 1.25rem; font-weight: 750; }
 .app-card { border: 1px solid var(--line); border-radius: 19px; background: var(--paper); overflow: hidden; }
 .app-card .artwork { aspect-ratio: 2.2; }
 .app-card .hero-icon { width: 27%; }
-.artwork-banner { width: 100%; height: auto; }
 .app-banner { display: block; width: 100%; height: auto; border-radius: 16px; margin-bottom: 24px; }
 .app-card .art-chip { display: none; }
 .card-body { position: relative; padding: 19px 62px 22px 19px; }
-.card-body h3 { margin-block: 8px 5px; font-size: 1.48rem; font-weight: 810; letter-spacing: -.06em; }
+.card-body h4 { margin-block: 8px 5px; font-size: 1.48rem; font-weight: 810; letter-spacing: -.06em; overflow-wrap: anywhere; }
 .card-body p { font-size: 14px; line-height: 1.65; word-break: keep-all; }
 .card-arrow { right: 15px; top: 19px; }
 .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
@@ -110,7 +108,7 @@ details p { margin-bottom: 12px; }
 
 @media (max-width: 700px) {
   .wrap { width: calc(100% - 36px); }
-  .home-hero { grid-template-columns: 1fr; gap: 28px; padding-block: 41px; }
+  .home-hero { padding-block: 41px; }
   .header-row { min-height: 64px; gap: 12px; }
   .brand { font-size: 13px; gap: 6px; }
   .brand img { width: 28px; height: 28px; }

@@ -10,8 +10,8 @@ export const unlocalizedPath = (path: string) => localeFor(path) === 'en' ? path
 const copy = {
   ko: {
     skip: '본문으로 이동', menu: '주 메뉴', apps: '앱 모아보기', contact: '문의',
-    contactPending: '문의 이메일 등록 예정', heroFirst: '일상을 가볍게,', heroSecond: '작은 앱 하나로.',
-    heroDetail: '생활에 자연스럽게 스며드는 도구를 소개합니다.', browse: '앱 살펴보기', collection: '만든 앱',
+    contactPending: '문의 이메일 등록 예정', heroFirst: '생활은 편하게,', heroSecond: '쉬는 시간은 즐겁게.',
+    collection: '만든 앱', lifestyle: '생활', games: '게임',
     released: '출시됨', inDevelopment: '개발 중', detail: '앱 소개', support: '사용자 지원', privacy: '개인정보 처리방침',
     appMenu: '앱 메뉴', download: (name: string) => name + ' 다운로드', features: '주요 기능',
     screenshots: '앱 스크린샷', screenshotsPending: '스크린샷 등록 예정', howTo: '앱 사용 방법',
@@ -27,8 +27,8 @@ const copy = {
   },
   en: {
     skip: 'Skip to content', menu: 'Main navigation', apps: 'Browse apps', contact: 'Contact',
-    contactPending: 'Contact email coming soon', heroFirst: 'Make everyday life easier,', heroSecond: 'one small app at a time.',
-    heroDetail: 'Explore tools that fit naturally into your day.', browse: 'Explore apps', collection: 'Apps',
+    contactPending: 'Contact email coming soon', heroFirst: 'Easier days.', heroSecond: 'More fun breaks.',
+    collection: 'Apps', lifestyle: 'Everyday', games: 'Games',
     released: 'Released', inDevelopment: 'In development', detail: 'Overview', support: 'Support', privacy: 'Privacy Policy',
     appMenu: 'App navigation', download: (name: string) => 'Download on ' + name, features: 'Key features',
     screenshots: 'App screenshots', screenshotsPending: 'Screenshots coming soon', howTo: 'Getting started',
