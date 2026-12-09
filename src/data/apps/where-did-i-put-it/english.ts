@@ -26,5 +26,6 @@ export default {
     { question: 'Can I add an item without a photo?', answer: 'Yes. You can record an item using just its name.' },
     { question: 'Can I create a location inside another location?', answer: 'Yes. For example, add a bedroom inside Home and a drawer inside Bedroom.' },
     { question: 'How can I find an item I recorded?', answer: 'Search for the item by name to see its saved storage location.' },
+    { question: 'How do I report an issue with an ad?', answer: 'If an ad covers part of the app or you see an inappropriate ad, use the support email below. Include your device model, iOS version, app version, and the screen where the issue occurred.' },
   ],
 } satisfies AppTranslation

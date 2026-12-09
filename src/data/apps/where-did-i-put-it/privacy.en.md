@@ -2,7 +2,7 @@ Where Did I Put It? (the “app”) values your privacy. This policy explains ho
 
 ## 1. Collection and use of personal information
 
-You can use the app without creating an account or signing in. The app does not collect or send your personal information to a separate server.
+You can use the app without creating an account or signing in. Items, storage locations, and photos you add are stored on your device and are not sent to a developer server. Section 6 explains what information the advertising service may process.
 
 ## 2. Data storage and purpose
 
@@ -36,11 +36,17 @@ Depending on your device or operating system settings, copies may remain in back
 
 ## 5. Third-party disclosure and outsourced processing
 
-The app does not disclose the data you add to third parties or outsource its processing to external providers.
+The app does not share items, storage locations, or photos you add with third parties or outsource their processing. Google may process information needed to provide ads as described in Section 6.
 
-## 6. Advertising and tracking
+## 6. Advertising
 
-The app does not collect personal information for personalized advertising, collect advertising identifiers, or track user behavior.
+The iOS app may display banner ads through Google AdMob. It requests non-personalized ads when Google's consent management system permits ad requests.
+
+Google may process IP addresses, device identifiers, ad impression and interaction data, and diagnostic and performance data to deliver and measure ads and prevent abuse. The information processed may vary based on device settings, user consent, and Google's policies.
+
+- [Google Privacy Policy](https://policies.google.com/privacy)
+- [Google Advertising Policies](https://policies.google.com/technologies/ads)
+- [Google AdMob iOS data disclosure](https://developers.google.com/admob/ios/privacy/data-disclosure)
 
 ## 7. Your rights
 
